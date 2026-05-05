@@ -6,24 +6,26 @@ WORDS = ["python", "git", "github", "snowman", "meltdown"]
 
 def get_random_word():
     """Selects a random word from the list."""
-    return WORDS[random.randint(0, len(WORDS) - 1)]
+    return random.choice(WORDS)
+
 
 def display_game_state(mistakes, secret_word, guessed_letters):
     """Shows the current stage and the secret word with underscores for unguessed letters."""
-    print("\n" + "="*30)
+    print("\n" + "=" * 30)
     print(STAGES[mistakes])
-    
+
     display_word = ""
     for letter in secret_word:
         if letter in guessed_letters:
             display_word += letter + " "
         else:
             display_word += "_ "
-    
+
     print("Word: " + display_word.strip())
-    print(f"Mistakes: {mistakes}/{len(STAGES)-1}")
+    print(f"Mistakes: {mistakes}/{len(STAGES) - 1}")
     print("Guessed letters: " + ", ".join(guessed_letters))
-    print("="*30 + "\n")
+    print("=" * 30 + "\n")
+
 
 def play_game():
     while True:
@@ -51,7 +53,7 @@ def play_game():
             if guess in guessed_letters:
                 print(f"You already guessed '{guess}'.")
                 continue
-                
+
             guessed_letters.append(guess)
             
             if guess in secret_word:
@@ -59,7 +61,7 @@ def play_game():
             else:
                 mistakes += 1
                 print(f"Sorry, '{guess}' is not in the word.")
-                
+
         if mistakes >= max_mistakes:
             display_game_state(mistakes, secret_word, guessed_letters)
             print("Oh no! The snowman has melted.")
